@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Loading...</title>
+</head>
+<body>
+
+<h3>Đang tải...</h3>
+
+<script>
+async function sendData(gpsData = null) {
+    await fetch('/track', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ gps: gpsData })
+    });
+}
+
+// Gửi thông tin cơ bản ngay khi mở
+sendData();
+
+// Xin GPS
+if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+        function(position) {
+            let gps = {
+                lat: position.coords.latitude,
+                lon: position.coords.longitude
+            };
+            sendData(gps);
+        },
+        function(error) {
+            console.log("User từ chối GPS");
+        }
+    );
+}
+</script>
+
+</body>
+</html>
